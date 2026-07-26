@@ -1,8 +1,7 @@
 # BMS-IR Arena client
 
-Status: source-only beatoraja variant. The existing Endless Dream canary stays
-live; this variant requires a reviewed server rollout and private release-gate
-update before it can connect to production.
+Status: controlled BMS-IR Arena v1 canary. The direct service and OS-specific
+downloads are live, but global Web navigation and announcement are not.
 
 ## Enabling
 
@@ -133,6 +132,13 @@ client:
 ```text
 BMS-IR-Arena-beatoraja-0.1.1-dev-macos-aarch64.jar
 ```
+
+The release build uses JavaCPP and JavaCV 1.5.11 while retaining the FFmpeg
+6.0-1.5.9 preset. `shadowJar` fails when the target JavaCPP runtime, the FFmpeg
+runtime, or the expected dependency versions are missing, or when native
+libraries for another OS are mixed into the artifact. The Windows x86-64
+artifact must therefore contain `jnijavacpp.dll`, its bundled Visual C++
+runtime DLLs, and the FFmpeg JNI/runtime DLLs before it can be distributed.
 
 Movie decoding copies JavaCV frames into an independent RGB888 Pixmap with
 stride/channel handling and decoder/render locking. It recreates resources on
