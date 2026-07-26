@@ -20,6 +20,12 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BMSIRArenaClientTest {
+    @Test
+    void dedicatedBuildHasBeatorajaIdentity() {
+        assertEquals("0.1.0-dev-beatoraja", BMSIRArenaClient.clientVersion());
+        assertEquals("beatoraja", BMSIRArenaClient.clientFlavor());
+    }
+
     private static final ObjectMapper JSON = new ObjectMapper();
 
     @Test

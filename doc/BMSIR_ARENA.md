@@ -1,7 +1,8 @@
 # BMS-IR Arena client
 
-Status: controlled BMS-IR Arena v1 canary. The direct service and OS-specific
-downloads are live, but global Web navigation and announcement are not.
+Status: source-only beatoraja variant. The existing Endless Dream canary stays
+live; this variant requires a reviewed server rollout and private release-gate
+update before it can connect to production.
 
 ## Enabling
 
@@ -11,6 +12,12 @@ downloads are live, but global Web navigation and announcement are not.
 3. Keep the default WSS server unless a developer is running a controlled
    local service.
 4. Start the client, then use the `BMS-IR Arena` overlay to enter matchmaking.
+
+This body sends the Arena identity `beatoraja` and uses beatoraja-native
+judges, gauges, and default TOTAL calculation. The Arena service keeps it in a
+separate matchmaking pool from the existing `endless-dream` body so different
+rules cannot share a rated match. A legacy client that does not send an
+identity remains in the Endless Dream pool.
 
 The startup switch controls the real-time connection. The authenticated
 in-game overlay controls entry, waiting cancellation, and match withdrawal.
@@ -100,10 +107,11 @@ architecture. For example, the macOS Apple Silicon canary is built with:
 ./gradlew clean shadowJar --no-daemon -Dplatform=macos -Darch=aarch64
 ```
 
-The artifact name identifies this as the dedicated BMS-IR Arena ED client:
+The artifact name identifies this as the dedicated BMS-IR Arena beatoraja
+client:
 
 ```text
-BMS-IR-Arena-ED-0.1.10-dev-macos-aarch64.jar
+BMS-IR-Arena-beatoraja-0.1.0-dev-macos-aarch64.jar
 ```
 
 Do not publish an artifact from an uncommitted worktree. Build the reviewed

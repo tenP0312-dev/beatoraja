@@ -57,8 +57,8 @@ tasks {
         val platformClassifier = listOfNotNull(platformProp, archProp).joinToString("-")
 
         destinationDirectory.set(projectDir.resolveSibling("dist"))
-        archiveBaseName.set("BMS-IR-Arena-ED")
-        archiveVersion.set("0.1.10-dev")
+        archiveBaseName.set("BMS-IR-Arena-beatoraja")
+        archiveVersion.set("0.1.0-dev")
         archiveClassifier.set(platformClassifier)
         mergeServiceFiles()
     }
