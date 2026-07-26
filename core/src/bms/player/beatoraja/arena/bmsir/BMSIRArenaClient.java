@@ -57,7 +57,8 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class BMSIRArenaClient {
     private static final Logger logger = LoggerFactory.getLogger(BMSIRArenaClient.class);
     private static final ObjectMapper JSON = new ObjectMapper();
-    private static final String CLIENT_VERSION = "0.1.10-dev";
+    private static final String CLIENT_VERSION = "0.1.0-dev-beatoraja";
+    private static final String CLIENT_FLAVOR = "beatoraja";
     private static final int PROTOCOL_VERSION = 2;
     private static final int MAX_OFFICIAL_ARENA_LEVEL = 25;
     private static final String OFFICIAL_ARENA_TABLE_NAME = "発狂BMS難易度表";
@@ -104,6 +105,14 @@ public final class BMSIRArenaClient {
     private static volatile int fillMaxPlayers = 8;
 
     private BMSIRArenaClient() {
+    }
+
+    static String clientVersion() {
+        return CLIENT_VERSION;
+    }
+
+    static String clientFlavor() {
+        return CLIENT_FLAVOR;
     }
 
     static final class ArenaNominationLevelBar extends DirectoryBar {
@@ -1593,6 +1602,7 @@ public final class BMSIRArenaClient {
             hello.put("player_id", playerId);
             hello.put("passmd5", passmd5);
             hello.put("client_version", CLIENT_VERSION);
+            hello.put("client_flavor", CLIENT_FLAVOR);
             hello.put("body_version", Version.getVersion());
             hello.put("build_hash", Version.getGitCommitHash());
             hello.put("arena_enabled", main != null && main.getPlayerConfig().isBmsirArenaEnabled());

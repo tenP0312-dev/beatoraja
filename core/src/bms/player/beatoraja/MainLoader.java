@@ -393,7 +393,7 @@ public class MainLoader extends Application {
 
 		private void getInformation() {
 			try {
-				URL url = new URL("https://api.github.com/repos/seraxis/lr2oraja-endlessdream/releases/latest");
+				URL url = new URL("https://api.github.com/repos/tenP0312-dev/beatoraja/releases/latest");
 				ObjectMapper mapper = new ObjectMapper();
 				GithubLastestRelease lastestData = mapper.readValue(url, GithubLastestRelease.class);
 				final String name = lastestData.name;
@@ -405,7 +405,7 @@ public class MainLoader extends Application {
 				} else {
                     // TODO: can we actually check if the current build is greater than the previous one by commit hash or build date? Doesn't seem possible with the latter
                     message = "On Unstable Development Build [" + Version.getGitCommitHash() + "] for " + Version.getVersion();
-                    dlurl = "https://github.com/seraxis/lr2oraja-endlessdream/releases/tag/pre-release";
+                    dlurl = "https://github.com/tenP0312-dev/beatoraja/releases";
                 }
 			} catch (Exception e) {
 				logger.warn("最新版URL取得時例外:{}", e.getMessage());
