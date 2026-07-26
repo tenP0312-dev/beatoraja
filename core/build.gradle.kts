@@ -63,7 +63,7 @@ tasks {
 
         destinationDirectory.set(projectDir.resolveSibling("dist"))
         archiveBaseName.set("BMS-IR-Arena-beatoraja")
-        archiveVersion.set("0.1.1-dev")
+        archiveVersion.set("0.1.2-dev")
         archiveClassifier.set(platformClassifier)
         mergeServiceFiles()
 
