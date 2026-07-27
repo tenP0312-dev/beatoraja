@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class BMSIRArenaClientTest {
     @Test
     void dedicatedBuildHasBeatorajaIdentity() {
-        assertEquals("0.1.4-dev-beatoraja", BMSIRArenaClient.clientVersion());
+        assertEquals("0.1.5-dev-beatoraja", BMSIRArenaClient.clientVersion());
         assertEquals("beatoraja", BMSIRArenaClient.clientFlavor());
     }
 
