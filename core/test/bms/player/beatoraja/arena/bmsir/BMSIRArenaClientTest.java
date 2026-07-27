@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class BMSIRArenaClientTest {
     @Test
     void dedicatedBuildHasBeatorajaIdentity() {
-        assertEquals("0.1.2-dev-beatoraja", BMSIRArenaClient.clientVersion());
+        assertEquals("0.1.3-dev-beatoraja", BMSIRArenaClient.clientVersion());
         assertEquals("beatoraja", BMSIRArenaClient.clientFlavor());
     }
 
@@ -104,6 +104,36 @@ class BMSIRArenaClientTest {
         assertEquals(
                 112,
                 BMSIRArenaClient.encodePlayOption(config, Mode.BEAT_14K.id)
+        );
+    }
+
+    @Test
+    void serverLockedOptionsAreAppliedForSpAndDp() {
+        PlayerConfig config = new PlayerConfig();
+        BMSIRArenaClient.applyLockedPlayOption(
+                config,
+                Mode.BEAT_14K.id,
+                112
+        );
+        assertEquals(2, config.getRandom());
+        assertEquals(1, config.getRandom2());
+        assertEquals(1, config.getDoubleoption());
+        assertEquals(
+                "1P RANDOM / 2P MIRROR / FLIP",
+                BMSIRArenaClient.playOptionLabel(112, Mode.BEAT_14K.id)
+        );
+
+        BMSIRArenaClient.applyLockedPlayOption(
+                config,
+                Mode.BEAT_7K.id,
+                3
+        );
+        assertEquals(3, config.getRandom());
+        assertEquals(0, config.getRandom2());
+        assertEquals(0, config.getDoubleoption());
+        assertEquals(
+                "R-RANDOM",
+                BMSIRArenaClient.playOptionLabel(3, Mode.BEAT_7K.id)
         );
     }
 
@@ -225,6 +255,23 @@ class BMSIRArenaClientTest {
                 2_000L,
                 2_000L
         ));
+    }
+
+    @Test
+    void matchScopedMessagesRejectMissingAndDifferentMatchIds() throws Exception {
+        assertTrue(BMSIRArenaClient.matchMessageMatches(
+                "match-a",
+                JSON.readTree("{\"match_id\":\"match-a\"}")
+        ));
+        assertFalse(BMSIRArenaClient.matchMessageMatches(
+                "match-a",
+                JSON.readTree("{\"match_id\":\"match-b\"}")
+        ));
+        assertFalse(BMSIRArenaClient.matchMessageMatches(
+                "",
+                JSON.readTree("{\"match_id\":\"match-a\"}")
+        ));
+        assertFalse(BMSIRArenaClient.matchMessageMatches("match-a", null));
     }
 
     @Test
