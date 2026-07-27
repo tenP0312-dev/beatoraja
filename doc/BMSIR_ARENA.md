@@ -148,7 +148,7 @@ The artifact name identifies this as the dedicated BMS-IR Arena beatoraja
 client:
 
 ```text
-BMS-IR-Arena-beatoraja-0.1.3-dev-macos-aarch64.jar
+BMS-IR-Arena-beatoraja-0.1.4-dev-macos-aarch64.jar
 ```
 
 The release build uses JavaCPP and JavaCV 1.5.11 with the matching FFmpeg
