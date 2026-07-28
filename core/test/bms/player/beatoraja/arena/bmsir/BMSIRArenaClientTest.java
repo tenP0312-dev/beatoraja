@@ -4,6 +4,7 @@ import bms.model.Mode;
 import bms.player.beatoraja.PlayerConfig;
 import bms.player.beatoraja.ScoreData;
 import bms.player.beatoraja.TableData;
+import bms.player.beatoraja.Version;
 import bms.player.beatoraja.pattern.LR2RandomPattern;
 import bms.player.beatoraja.select.bar.Bar;
 import bms.player.beatoraja.select.bar.DirectoryBar;
@@ -23,11 +24,22 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class BMSIRArenaClientTest {
     @Test
     void dedicatedBuildHasBeatorajaIdentity() {
-        assertEquals("0.1.8-dev-beatoraja", BMSIRArenaClient.clientVersion());
+        assertEquals("0.1.9-dev-beatoraja", BMSIRArenaClient.clientVersion());
         assertEquals("beatoraja", BMSIRArenaClient.clientFlavor());
     }
 
     private static final ObjectMapper JSON = new ObjectMapper();
+
+    @Test
+    void arenaIdentityUsesOneVersionForDisplayAndWireProtocol() {
+        assertEquals("0.1.9-dev-beatoraja", Version.getArenaClientVersion());
+        assertEquals(
+                Version.getArenaClientVersion(),
+                BMSIRArenaClient.clientVersion()
+        );
+        assertTrue(Version.getArenaDisplayName().contains("BMS-IR Arena 0.1.9-dev-beatoraja"));
+        assertTrue(Version.getArenaDisplayName().contains("beatoraja 0.8.8"));
+    }
 
     @Test
     void arenaOverlaySettingsHaveSafeDefaultsAndClampTheMode() {
